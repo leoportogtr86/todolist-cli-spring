@@ -4,12 +4,14 @@ import com.porto.todolistcli.model.Tarefa;
 import com.porto.todolistcli.service.TarefaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 import java.util.Scanner;
 
 @Component
+@ConditionalOnProperty(name = "app.cli.enabled", havingValue = "true", matchIfMissing = true)
 public class TarefaCLI implements CommandLineRunner {
     @Autowired
     private TarefaService tarefaService;
